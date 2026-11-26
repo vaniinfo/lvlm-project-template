@@ -93,6 +93,8 @@ variants:
 
 ## 6. Results and what you learned
 
+Run it: [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/vaniinfo/lvlm-project-template/blob/main/notebooks/exploration_template.ipynb)
+
 The notebook writes `results/exploration/<model>-results.md`. Copy it next to your test file to keep it, then:
 
 - **Which change moved the result the most?**

@@ -1,6 +1,6 @@
 # Results: COLIPRI
 
-> **Example file: most numbers are placeholders.** Only V1's scores (0.02% / 99.98%) are real: they are published on [COLIPRI's model card](https://pypi.org/project/colipri/) for this same sample CT. V2–V8 are made-up values that show the format. Run `notebooks/exploration_template.ipynb` in Colab to replace this file with real scores. Do not quote any number here except V1.
+> **Example file: most numbers are placeholders.** Only V1's scores (0.02% / 99.98%) are real: they are published on [COLIPRI's model card](https://pypi.org/project/colipri/) for this same sample CT. V2–V8 are made-up values that show the format. Run [the exploration notebook in Colab](https://colab.research.google.com/github/vaniinfo/lvlm-project-template/blob/main/notebooks/exploration_template.ipynb) to replace this file with real scores. Do not quote any number here except V1.
 
 | | |
 |---|---|

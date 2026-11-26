@@ -7,7 +7,7 @@ Clear notebook outputs before committing (Kernel → Restart & Clear Output), so
 details end up in git.
 
 **`exploration_template.ipynb`** tries the models in `exploration/exploration-plan.md` on sample data and
-writes a results file for each. Open it in Colab from `exploration/README.md`.
+writes a results file for each. [Open it in Colab](https://colab.research.google.com/github/vaniinfo/lvlm-project-template/blob/main/notebooks/exploration_template.ipynb).
 
 New to this? Start with the MedGemma practice notebook in the
 [LVLM starter kit](https://github.com/vaniinfo/lvlm-starter-kit/tree/main/medgemma-practice).

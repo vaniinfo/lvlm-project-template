@@ -4,6 +4,8 @@ A starting point for your own research project with large vision-language models
 for students in the [Duong Lab](https://sites.einsteinmed.edu/duong-lab). It comes with working starter code
 and the context files an AI coding agent (Claude Code, Codex, Cursor and others) needs to help you well.
 
+**Explore models in Colab now:** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/vaniinfo/lvlm-project-template/blob/main/notebooks/exploration_template.ipynb)
+
 **Before you start:**
 1. Finish the [Duong Lab research onboarding VLM path](https://sites.google.com/view/research-onboarding-duong-lab/aillmvlm-path/vlm).
 2. Read the [LVLM starter kit guide](https://github.com/vaniinfo/lvlm-starter-kit) and run its MedGemma practice notebook.
@@ -14,7 +16,7 @@ and the context files an AI coding agent (Claude Code, Codex, Cursor and others)
 2. Clone your new repo and open it in your coding tool.
 3. Fill in [`docs/project.md`](docs/project.md): your question, model, dataset and what success means.
 4. Read [`docs/data-rules.md`](docs/data-rules.md). It is short and it matters.
-5. **Explore first:** open the [exploration notebook](notebooks/exploration_template.ipynb) in Colab. It tries one model per category (classifier: COLIPRI, segmentation: TotalSegmentator, VLM: MedGemma) from [`exploration/exploration-plan.md`](exploration/exploration-plan.md) on sample data. See [`exploration/`](exploration/README.md).
+5. **Explore first:** [open the exploration notebook in Colab](https://colab.research.google.com/github/vaniinfo/lvlm-project-template/blob/main/notebooks/exploration_template.ipynb). It tries one model per category (classifier: COLIPRI, segmentation: TotalSegmentator, VLM: MedGemma) from [`exploration/exploration-plan.md`](exploration/exploration-plan.md) on sample data. See [`exploration/`](exploration/README.md).
 6. Put your images and labels in `data/` (see [`data/README.md`](data/README.md)). They stay on your machine.
 7. Run the tests, then your first experiment:
 

@@ -1,5 +1,7 @@
 # Exploration plan
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/vaniinfo/lvlm-project-template/blob/main/notebooks/exploration_template.ipynb)
+
 This file decides **which models you explore first**. It starts with one model from each of the three
 categories in the starter kit guide. The Colab notebook `notebooks/exploration_template.ipynb` reads the
 YAML block below, so keep its format; edit the text around it freely.

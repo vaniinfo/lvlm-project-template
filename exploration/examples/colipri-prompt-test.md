@@ -95,6 +95,8 @@ variants:
 
 ## 6. Results and what I learned
 
+Run it: [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/vaniinfo/lvlm-project-template/blob/main/notebooks/exploration_template.ipynb)
+
 Results file: [`colipri-prompt-results.md`](colipri-prompt-results.md)
 
 Fill this in after reading the results:
