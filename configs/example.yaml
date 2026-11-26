@@ -1,0 +1,23 @@
+# One experiment setup. Copy this file for each new experiment and give it a new name.
+name: effusion-baseline
+
+# The model (accept its terms on Hugging Face and log in first)
+model_id: google/medgemma-4b-it
+system_prompt: You are an expert radiologist.
+max_new_tokens: 20
+
+# The exact question. {finding} is filled in from below.
+# Any change here is a new prompt version: log it in experiments/prompt-log.md.
+finding: a pleural effusion (fluid around the lungs)
+prompt: >-
+  Is there {finding} in this chest X-ray? Answer with only one word: yes or no.
+
+# Data on your machine only (git-ignored). See data/README.md for the labels format.
+labels_csv: data/labels.csv
+images_dir: data/images
+results_dir: results
+
+# Sampling: same seed = same images every run
+per_class: 25          # 25 "yes" + 25 "no" images from the chosen set
+confirm_fraction: 0.5  # half the patients go to the confirm set
+seed: 42

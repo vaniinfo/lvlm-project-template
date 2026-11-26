@@ -1,0 +1,8 @@
+# Running the model (a GPU makes this much faster)
+torch
+transformers>=4.50.0
+accelerate
+pillow
+huggingface_hub
+pyyaml
+-e .

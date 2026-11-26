@@ -1,0 +1,31 @@
+# Medical images, labels and model outputs: never commit these (see docs/data-rules.md)
+data/*
+!data/README.md
+results/
+*.png
+*.jpg
+*.jpeg
+*.dcm
+*.nii
+*.nii.gz
+*.npy
+*.npz
+*.zip
+*.tar.gz
+*.gz
+
+# Secrets
+.env
+*.token
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
