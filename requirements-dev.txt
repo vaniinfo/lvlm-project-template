@@ -1,3 +1,5 @@
 # Running the tests only (no GPU or model download needed)
 pytest
 pyyaml
+numpy
+scipy

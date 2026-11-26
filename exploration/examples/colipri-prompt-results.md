@@ -1,13 +1,13 @@
-# Prompt results: COLIPRI
+# Results: COLIPRI
 
 > **Example file: most numbers are placeholders.** Only V1's scores (0.02% / 99.98%) are real: they are published on [COLIPRI's model card](https://pypi.org/project/colipri/) for this same sample CT. V2–V8 are made-up values that show the format. Run `notebooks/exploration_template.ipynb` in Colab to replace this file with real scores. Do not quote any number here except V1.
 
 | | |
 |---|---|
-| **Model** | COLIPRI (`microsoft/colipri`), matching model |
-| **Finding** | lung nodules |
-| **Sample data** | builtin:colipri_sample_ct (1 image) |
-| **Prompt test** | `exploration/examples/colipri-prompt-test.md` |
+| **Model** | COLIPRI (`microsoft/colipri`): classifier, matching model |
+| **Looking for** | lung nodules |
+| **Sample data** | builtin:sample_chest_ct (1 image) |
+| **Test file** | `exploration/examples/colipri-prompt-test.md` |
 | **Run date** | not run yet |
 | **Run on** | placeholder values (see note above) |
 

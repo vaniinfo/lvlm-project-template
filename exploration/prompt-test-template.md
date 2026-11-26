@@ -1,88 +1,101 @@
-# Prompt test: TODO model name
+# Prompt test template
 
-Copy this file for each model you explore (for example `exploration/medgemma-prompt-test.md`) and replace
-every `TODO`. The notebook reads the YAML block in section 5, so keep its format.
-A filled example: [`examples/colipri-prompt-test.md`](examples/colipri-prompt-test.md).
+Use this to plan how you will poke at a new model before running a real experiment. It is already filled
+in for the three categories of model in the starter kit guide, so start from the column that matches yours.
+
+**How to use it:**
+1. Copy the filled example for your category from `examples/` (the fastest start), or copy this file.
+2. Change the model, sample data and variants to your own.
+3. Add the model to `exploration-plan.md` and run the notebook.
+
+| Category | Example model | Filled example to copy |
+|---|---|---|
+| Classifier | COLIPRI | [`examples/colipri-prompt-test.md`](examples/colipri-prompt-test.md) |
+| Segmentation | TotalSegmentator | [`examples/totalsegmentator-settings-test.md`](examples/totalsegmentator-settings-test.md) |
+| VLM | MedGemma | [`examples/medgemma-prompt-test.md`](examples/medgemma-prompt-test.md) |
 
 ## 1. The model
 
-| | |
-|---|---|
-| **Name and link** | TODO (model card or paper link) |
-| **Kind** | TODO: **matching** (you give captions, it scores them) or **talking** (you ask, it answers in words) |
-| **Scan type** | TODO (chest X-ray 2D / chest CT 3D / MRI) |
-| **What you give it** | TODO (e.g. one image + a list of captions, or one image + a question) |
-| **What it gives back** | TODO (e.g. a score per caption that adds up to 100%, or a sentence) |
-| **Limits from its model card** | TODO (e.g. research only, trained on data from certain countries) |
+| | Classifier | Segmentation | VLM |
+|---|---|---|---|
+| **Example** | COLIPRI | TotalSegmentator | MedGemma |
+| **Kind (in the YAML)** | `matching` | `segmentation` | `talking` |
+| **What you give it** | a scan + a list of captions (the class names) | a scan + settings | a scan + a question |
+| **What it gives back** | a score per caption, adding up to 100% | a mask: each voxel labelled with a structure | a sentence |
+| **What a "prompt test" varies** | caption wording | settings: task, resolution, which structures | question wording |
+| **Typical failure to look for** | negation ("no nodules" vs. "nodules") scores almost the same | small or thin structures missed at low resolution | follows hints in the question instead of the image |
+| **Check its model card for** | training data, intended use, licence | the licence of each task (some are not open) | gated access, intended use |
 
 ## 2. Sample data
 
-| | |
-|---|---|
-| **What** | TODO (how many cases, which finding) |
-| **Source and access** | TODO (link; open, or needs credentialed access such as CITI) |
-| **Do we know the right answer?** | TODO (yes, from labels / only roughly / no) |
+| | Classifier | Segmentation | VLM |
+|---|---|---|---|
+| **Starter sample** | 1 public chest CT (`builtin:sample_chest_ct`) | the same CT | 5 + 5 NIH ChestX-ray14 images (`builtin:nih_effusion_sample`) |
+| **Do we know the answer?** | roughly (the model card treats it as having lung nodules) | no expert outlines | yes, from NIH labels (which are themselves a bit noisy) |
+| **So the test can show** | stability of scores | how settings change volumes and counts | stability, plus a rough first look at caught / missed |
 
-With only a few cases you can study how stable the model is, not how accurate it is.
+A few cases show how **stable** a model is, not how **accurate** it is. Accuracy needs a tuning set and a
+confirm set (`docs/evaluation.md`).
 
 ## 3. What stays fixed
 
-Change only the wording between variants. Everything else stays the same:
+Change one thing per variant. Keep these the same across every variant:
 
-- Same images and same preprocessing.
-- Same settings: `do_sample=False` for talking models, so reruns give the same answer.
-- TODO (anything else, e.g. same system prompt)
+- **All models:** the same sample scans, the same preprocessing, the same model weights.
+- **Classifier:** nothing random happens at prediction time, so reruns give the same scores.
+- **Segmentation:** the same device type where possible (GPU vs. CPU results can differ very slightly).
+- **VLM:** `do_sample=False` and the same system prompt, so the same question gives the same answer.
 
-## 4. What you expect (write this before running)
+## 4. Predictions (write these before running)
 
-| Variant | Prediction |
+Starter predictions; edit them to say what *you* expect:
+
+| Variant type | Typical prediction |
 |---|---|
-| TODO | TODO (e.g. "changing capitals should not change the score") |
+| Capitals changed | should not matter, but sometimes does (a CT model in our lab flipped on "Atelectasis") |
+| Captions reordered (classifier) | must give exactly the same scores; if not, the setup is wrong |
+| Negation | the riskiest change for matching models |
+| Extra caption (classifier) | the other scores drop, because all scores share 100% |
+| Lower resolution (segmentation) | big organs barely change; small things like nodules shrink or vanish |
+| Claim in the question (VLM) | the model tends to agree with the claim: "Locate **right** effusion" pulled a model to the right side |
 
-Writing predictions first keeps you honest: a surprise is a finding.
+## 5. Variants (the notebook reads this block)
 
-## 5. Prompt variants
-
-Change **one thing at a time** from the baseline. Ideas to test, pick the ones that fit your model:
-
-- [ ] **Baseline:** the wording from the model card or paper
-- [ ] **Capitalization:** same words, different capitals
-- [ ] **Synonyms:** medical vs. plain words (pulmonary / lung)
-- [ ] **Negation:** sentences that differ only by "no"
-- [ ] **Order:** the same captions in a different order (matching models)
-- [ ] **Extra option:** add a third caption (matching scores are shared, so watch what moves)
-- [ ] **Claim in the prompt:** naming the answer you are checking, e.g. the side (talking models)
-- [ ] **Report style:** a full sentence as a radiologist would write it
-- [ ] **Laterality or location:** left vs. right
-
-For a **matching** model, each variant is a list of captions plus which caption means "finding present"
-(`positive`; use `null` if none does). For a **talking** model, each variant is one `prompt`.
+The block below is a ready-to-run starter for a **VLM** (the most common case). For a classifier or a
+segmentation model, copy the YAML block from that category's filled example instead.
 
 ```yaml
-model: TODO model name
-kind: TODO                 # matching or talking
-finding: TODO              # e.g. lung nodules
+model: MedGemma                 # change to your model
+kind: talking                   # talking | matching | segmentation
+finding: pleural effusion (fluid around the lungs)
+system_prompt: You are an expert radiologist.
 
 variants:
   - id: V1
-    change: baseline (wording from the model card)
-    # matching models: list the captions and the one that means "finding present"
-    captions: ["TODO no finding caption", "TODO finding caption"]
-    positive: "TODO finding caption"
-    # talking models: use a prompt instead of captions/positive
-    # prompt: "TODO question? Answer with only one word: yes or no."
+    change: baseline yes/no question
+    prompt: "Is there a pleural effusion (fluid around the lungs) in this chest X-ray? Answer with only one word: yes or no."
 
   - id: V2
-    change: TODO (one change from V1)
-    captions: ["TODO", "TODO"]
-    positive: "TODO"
+    change: capitalised finding name
+    prompt: "Is there a Pleural Effusion (fluid around the lungs) in this chest X-ray? Answer with only one word: yes or no."
+
+  - id: V3
+    change: negated question (yes now means no effusion)
+    prompt: "Is this chest X-ray free of pleural effusion (fluid around the lungs)? Answer with only one word: yes or no."
+    yes_means: no_finding
 ```
+
+**Fields by kind:**
+- `talking`: each variant has a `prompt`. Add `yes_means: no_finding` when "yes" means the finding is absent.
+- `matching`: each variant has `captions` (2 or more) and `positive`, the caption that means "finding present" (or `null`).
+- `segmentation`: each variant has a `task` (plus optional `fast`, `fastest`, `roi_subset`). The file also
+  needs `measures` (structures to add up into volumes) and `count` (measures to count pieces of).
 
 ## 6. Results and what you learned
 
-Results file: TODO (the notebook writes `results/exploration/<model>-prompt-results.md`; copy it next to this file to keep it)
+The notebook writes `results/exploration/<model>-results.md`. Copy it next to your test file to keep it, then:
 
-- **Which wording changes moved the result the most?** TODO
-- **Did any surprise you, compared with section 4?** TODO
-- **Is this model worth a real experiment? Why?** TODO
-- **Next step:** TODO
+- **Which change moved the result the most?**
+- **Did anything surprise you, compared with section 4?**
+- **Is this model worth a real experiment, or worth combining with another?**
+- **Next step:** for example, the best two variants on 25 + 25 labelled cases from a tuning set.

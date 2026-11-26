@@ -14,7 +14,7 @@ and the context files an AI coding agent (Claude Code, Codex, Cursor and others)
 2. Clone your new repo and open it in your coding tool.
 3. Fill in [`docs/project.md`](docs/project.md): your question, model, dataset and what success means.
 4. Read [`docs/data-rules.md`](docs/data-rules.md). It is short and it matters.
-5. **Explore first:** open the [exploration notebook](notebooks/exploration_template.ipynb) in Colab. It tries the models in [`exploration/exploration-plan.md`](exploration/exploration-plan.md) on sample data, with a worked COLIPRI example. See [`exploration/`](exploration/README.md).
+5. **Explore first:** open the [exploration notebook](notebooks/exploration_template.ipynb) in Colab. It tries one model per category (classifier: COLIPRI, segmentation: TotalSegmentator, VLM: MedGemma) from [`exploration/exploration-plan.md`](exploration/exploration-plan.md) on sample data. See [`exploration/`](exploration/README.md).
 6. Put your images and labels in `data/` (see [`data/README.md`](data/README.md)). They stay on your machine.
 7. Run the tests, then your first experiment:
 
@@ -38,14 +38,14 @@ python -m lvlm_project.run_experiment --config configs/example.yaml             
 │   └── evaluation.md      ← how every result is scored
 ├── exploration/
 │   ├── exploration-plan.md     ← which models to explore first
-│   ├── prompt-test-template.md ← blank prompt test, for any model
-│   └── examples/               ← filled COLIPRI prompt test + results
+│   ├── prompt-test-template.md ← prefilled for classifier, segmentation and VLM models
+│   └── examples/               ← filled tests: COLIPRI, TotalSegmentator, MedGemma
 ├── configs/example.yaml   ← one experiment: model, exact prompt, data paths, seed
 ├── src/lvlm_project/
 │   ├── data.py            ← load labels, split by patient, pick balanced samples
 │   ├── model.py           ← ask the model about one image
 │   ├── evaluate.py        ← sensitivity, specificity, counts, AUC
-│   ├── exploration.py     ← runs prompt tests and writes results files
+│   ├── exploration.py     ← runs model tests and writes results files
 │   └── run_experiment.py  ← runs a config and saves answers + scores
 ├── tests/                 ← tests on made-up data; run with pytest
 ├── experiments/prompt-log.md   ← every prompt version you try, with its scores

@@ -1,4 +1,4 @@
-# Prompt test: COLIPRI
+# Prompt test: COLIPRI (classifier)
 
 A filled example of [`../prompt-test-template.md`](../prompt-test-template.md).
 Results: [`colipri-prompt-results.md`](colipri-prompt-results.md).
@@ -8,7 +8,7 @@ Results: [`colipri-prompt-results.md`](colipri-prompt-results.md).
 | | |
 |---|---|
 | **Name and link** | COLIPRI (COLIPRI-CRM weights), Microsoft Health Futures: [model on PyPI](https://pypi.org/project/colipri/), [paper](https://arxiv.org/abs/2510.15042) |
-| **Kind** | **Matching.** It is a 3D vision–language encoder, like CLIP for chest CT. It does not write text. |
+| **Category / kind** | Classifier. Under the hood it is a **matching** VLM: a 3D vision–language encoder, like CLIP for chest CT, used here as a zero-shot classifier. It does not write text. |
 | **Scan type** | Chest CT (3D). It resamples every scan to 192 × 192 × 192 voxels at 2 mm spacing. |
 | **What you give it** | One CT scan + a list of captions you write (e.g. "No lung nodules present", "Lung nodules present") |
 | **What it gives back** | A score for each caption. The scores add up to 100% across your list. |
@@ -18,7 +18,7 @@ Results: [`colipri-prompt-results.md`](colipri-prompt-results.md).
 
 | | |
 |---|---|
-| **What** | 1 chest CT: the public sample scan that ships with COLIPRI (`load_sample_ct()`, from the 3D Slicer sample data). Shape 512 × 512 × 139, spacing 0.76 × 0.76 × 2.5 mm. |
+| **What** | 1 chest CT: the public 3D Slicer sample scan (`builtin:sample_chest_ct`), which is also the sample in COLIPRI's own docs. Shape 512 × 512 × 139, spacing 0.76 × 0.76 × 2.5 mm. The TotalSegmentator example uses the same scan, so the two can be cross-checked. |
 | **Source and access** | Open. Downloads automatically the first time; nothing to sign. |
 | **Do we know the right answer?** | Roughly. COLIPRI's own model card uses this scan as a "lung nodules present" example. We have no expert label for the side or size. |
 
