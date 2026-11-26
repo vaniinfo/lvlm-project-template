@@ -6,5 +6,8 @@ When something works and you will reuse it, move it into `src/lvlm_project/` and
 Clear notebook outputs before committing (Kernel → Restart & Clear Output), so no images or patient
 details end up in git.
 
+**`exploration_template.ipynb`** tries the models in `exploration/exploration-plan.md` on sample data and
+writes a results file for each. Open it in Colab from `exploration/README.md`.
+
 New to this? Start with the MedGemma practice notebook in the
 [LVLM starter kit](https://github.com/vaniinfo/lvlm-starter-kit/tree/main/medgemma-practice).

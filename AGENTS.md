@@ -47,6 +47,10 @@ pytest                                 # run the tests; they must pass before yo
 python -m lvlm_project.run_experiment --config configs/example.yaml   # one experiment
 ```
 
+To explore models before experimenting, see `exploration/README.md`: the plan file lists which models
+to try, and each model's prompt test file lists the wordings. Keep the YAML block format in those files;
+`src/lvlm_project/exploration.py` reads it.
+
 Run `pytest` after every change to `src/`. Add a test in `tests/` for any new function that does math,
 splitting or parsing.
 
@@ -57,6 +61,7 @@ splitting or parsing.
 | `src/lvlm_project/` | Reusable code: loading data, asking the model, scoring |
 | `tests/` | Tests for that code. Use small made-up data, never real scans |
 | `configs/` | One YAML file per experiment setup (model, prompt, data paths) |
+| `exploration/` | The exploration plan (which models first), prompt tests and their results files |
 | `experiments/` | The prompt log and short write-ups of what you tried |
 | `notebooks/` | Exploration only. Move anything you reuse into `src/` |
 | `data/` | Images and labels, on your machine only (git-ignored) |
